@@ -1,0 +1,29 @@
+.layout {
+  height: 100vh;
+  background: #f0f2f5;
+}
+
+.sidenav {
+  width: 240px;
+}
+
+.brand {
+  padding: 1rem;
+  font-weight: 600;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.content {
+  padding: 1.5rem;
+}
+
+.user {
+  margin-right: 1rem;
+}
+
+a.active {
+  font-weight: 600;
+}

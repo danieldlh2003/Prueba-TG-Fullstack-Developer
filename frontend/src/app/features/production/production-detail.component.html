@@ -1,0 +1,74 @@
+<a mat-button routerLink="/production">Volver</a>
+
+@if (order(); as o) {
+  <h1 class="page-title">Orden {{ o.orderNumber }}</h1>
+  <p>
+    Estado: <span class="status-badge" [class.completed]="o.statusCode === 'Completed'">{{ o.statusCode }}</span>
+    | Plan: {{ o.plannedWindowCount }}
+    | Registradas: {{ o.actualWindowCount }}
+    | Completadas: {{ o.completedWindowCount }}
+  </p>
+
+  <mat-card class="form-card content-card">
+    <mat-card-header><mat-card-title>Registrar ventanas</mat-card-title></mat-card-header>
+    <mat-card-content>
+      <p class="hint-text">
+        No necesitas terminar el recorrido de una ventana para registrar otra.
+        Puedes registrar varias de una vez (hasta completar el plan de la orden).
+        Pendientes por registrar: <strong>{{ pendingToRegister() }}</strong>.
+      </p>
+      <form [formGroup]="batchForm" class="form-row" (ngSubmit)="registerWindows()">
+        <mat-form-field appearance="outline">
+          <mat-label>Cantidad a registrar</mat-label>
+          <input matInput type="number" formControlName="count" [max]="pendingToRegister()" />
+        </mat-form-field>
+        <div class="form-actions">
+          <button mat-flat-button color="primary" type="submit" [disabled]="batchForm.invalid || pendingToRegister() === 0">
+            Registrar
+          </button>
+          @if (pendingToRegister() > 0) {
+            <button mat-stroked-button type="button" (click)="registerAllPending()">
+              Registrar todas ({{ pendingToRegister() }})
+            </button>
+          }
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card>
+    <mat-card-header><mat-card-title>Ventanas de la orden</mat-card-title></mat-card-header>
+    <mat-card-content>
+      <table mat-table [dataSource]="windows()" class="data-table full">
+        <ng-container matColumnDef="windowSequence">
+          <th mat-header-cell *matHeaderCellDef>#</th>
+          <td mat-cell *matCellDef="let row">{{ row.windowSequence }}</td>
+        </ng-container>
+        <ng-container matColumnDef="publicId">
+          <th mat-header-cell *matHeaderCellDef>GUID</th>
+          <td mat-cell *matCellDef="let row"><code>{{ row.publicId }}</code></td>
+        </ng-container>
+        <ng-container matColumnDef="statusCode">
+          <th mat-header-cell *matHeaderCellDef>Estado</th>
+          <td mat-cell *matCellDef="let row">
+            <span class="status-badge" [class.completed]="row.statusCode === 'Completed'" [class.in-production]="row.statusCode === 'InProduction'">
+              {{ row.statusCode }}
+            </span>
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="currentStationName">
+          <th mat-header-cell *matHeaderCellDef>Estación</th>
+          <td mat-cell *matCellDef="let row">{{ row.currentStationName || 'Entre estaciones' }}</td>
+        </ng-container>
+        <ng-container matColumnDef="qr">
+          <th mat-header-cell *matHeaderCellDef>QR</th>
+          <td mat-cell *matCellDef="let row">
+            <app-qr-image [publicId]="row.publicId" [size]="64" />
+          </td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="columns"></tr>
+        <tr mat-row *matRowDef="let row; columns: columns"></tr>
+      </table>
+    </mat-card-content>
+  </mat-card>
+}

@@ -1,0 +1,165 @@
+<h1 class="page-title">Trazabilidad y estaciones</h1>
+
+
+
+<mat-card class="content-card">
+
+  <form [formGroup]="searchForm" class="form-row" (ngSubmit)="search()">
+
+    <mat-form-field appearance="outline" class="grow-field">
+
+      <mat-label>GUID de ventana</mat-label>
+
+      <input matInput formControlName="publicId" placeholder="00000000-0000-0000-0000-000000000000" />
+
+    </mat-form-field>
+
+    <div class="form-actions">
+
+      <button mat-flat-button color="primary" type="submit">Consultar</button>
+
+    </div>
+
+  </form>
+
+</mat-card>
+
+
+
+@if (window(); as w) {
+
+  <mat-card class="info-card">
+
+    <p><strong>Orden:</strong> {{ w.orderNumber || w.productionOrderId }}</p>
+
+    <p><strong>Estado:</strong> {{ w.statusCode }}</p>
+
+    <p><strong>Estación actual:</strong> {{ w.currentStationName || 'Entre estaciones (lista para la siguiente)' }}</p>
+
+    <p><strong>QR payload:</strong> <code>{{ w.qrPayload }}</code></p>
+
+  </mat-card>
+
+
+
+  <mat-card class="content-card form-section">
+
+    <mat-card-header><mat-card-title>Registrar movimiento</mat-card-title></mat-card-header>
+
+    <mat-card-content>
+
+      <p class="hint-text">
+
+        Flujo por ventana: Iniciar Corte → Completar Corte → Iniciar Troquel → … → Completar Empaque.
+
+        En el historial, <strong>Desde → Hacia</strong> indica el tramo (ej. Corte → Troquel).
+
+      </p>
+
+      <form [formGroup]="advanceForm" class="form-row" (ngSubmit)="advance()">
+
+        <mat-form-field appearance="outline">
+
+          <mat-label>Estación</mat-label>
+
+          <mat-select formControlName="stationCode" panelClass="select-panel-elevated">
+
+            @for (s of stations(); track s.id) {
+
+              <mat-option [value]="s.code">{{ s.name }}</mat-option>
+
+            }
+
+          </mat-select>
+
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+
+          <mat-label>Acción</mat-label>
+
+          <mat-select formControlName="actionCode" panelClass="select-panel-elevated">
+
+            <mat-option value="StationStarted">Iniciar estación</mat-option>
+
+            <mat-option value="StationCompleted">Completar estación</mat-option>
+
+          </mat-select>
+
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+
+          <mat-label>Notas</mat-label>
+
+          <input matInput formControlName="notes" />
+
+        </mat-form-field>
+
+        <div class="form-actions">
+
+          <button mat-flat-button color="accent" type="submit">Registrar</button>
+
+        </div>
+
+      </form>
+
+    </mat-card-content>
+
+  </mat-card>
+
+
+
+  <mat-card class="history-section">
+
+    <mat-card-header><mat-card-title>Historial de movimientos</mat-card-title></mat-card-header>
+
+    <mat-card-content>
+
+      <table mat-table [dataSource]="movements()" class="data-table full">
+
+        <ng-container matColumnDef="performedAtUtc">
+
+          <th mat-header-cell *matHeaderCellDef>Fecha</th>
+
+          <td mat-cell *matCellDef="let row">{{ row.performedAtUtc | date: 'short' }}</td>
+
+        </ng-container>
+
+        <ng-container matColumnDef="actionCode">
+
+          <th mat-header-cell *matHeaderCellDef>Acción</th>
+
+          <td mat-cell *matCellDef="let row">{{ getMovementActionLabel(row) }}</td>
+
+        </ng-container>
+
+        <ng-container matColumnDef="route">
+
+          <th mat-header-cell *matHeaderCellDef>Desde → Hacia</th>
+
+          <td mat-cell *matCellDef="let row"><strong>{{ getMovementRouteLabel(row) }}</strong></td>
+
+        </ng-container>
+
+        <ng-container matColumnDef="performedByDisplayName">
+
+          <th mat-header-cell *matHeaderCellDef>Usuario</th>
+
+          <td mat-cell *matCellDef="let row">{{ row.performedByDisplayName }}</td>
+
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="historyColumns"></tr>
+
+        <tr mat-row *matRowDef="let row; columns: historyColumns"></tr>
+
+      </table>
+
+    </mat-card-content>
+
+  </mat-card>
+
+}
+
+

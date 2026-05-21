@@ -1,0 +1,61 @@
+<h1 class="page-title">Órdenes de producción</h1>
+
+<mat-card class="form-card content-card">
+  <div>
+  <mat-card-header><mat-card-title>Nueva orden</mat-card-title></mat-card-header>
+  </div>
+  <div><br></div>
+  <mat-card-content>
+    <form [formGroup]="createForm" class="form-row" (ngSubmit)="create()">
+      <mat-form-field appearance="outline">
+        <mat-label>Número de orden</mat-label>
+        <input matInput formControlName="orderNumber" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Descripción</mat-label>
+        <input matInput formControlName="description" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Ventanas planificadas</mat-label>
+        <input matInput type="number" formControlName="plannedWindowCount" />
+      </mat-form-field>
+      <div class="form-actions">
+        <button mat-flat-button color="primary" type="submit" [disabled]="createForm.invalid">Crear</button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>
+
+<mat-card>
+  <mat-card-header><mat-card-title>Listado</mat-card-title></mat-card-header>
+  <mat-card-content>
+    <table mat-table [dataSource]="orders()" class="data-table full">
+      <ng-container matColumnDef="orderNumber">
+        <th mat-header-cell *matHeaderCellDef>Orden</th>
+        <td mat-cell *matCellDef="let row">{{ row.orderNumber }}</td>
+      </ng-container>
+      <ng-container matColumnDef="statusCode">
+        <th mat-header-cell *matHeaderCellDef>Estado</th>
+        <td mat-cell *matCellDef="let row">
+          <span class="status-badge" [class.completed]="row.statusCode === 'Completed'">{{ row.statusCode }}</span>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="plannedWindowCount">
+        <th mat-header-cell *matHeaderCellDef>Plan</th>
+        <td mat-cell *matCellDef="let row">{{ row.plannedWindowCount }}</td>
+      </ng-container>
+      <ng-container matColumnDef="actualWindowCount">
+        <th mat-header-cell *matHeaderCellDef>Registradas</th>
+        <td mat-cell *matCellDef="let row">{{ row.actualWindowCount }}</td>
+      </ng-container>
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef></th>
+        <td mat-cell *matCellDef="let row">
+          <a mat-button [routerLink]="['/production', row.id]">Detalle</a>
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="columns"></tr>
+      <tr mat-row *matRowDef="let row; columns: columns"></tr>
+    </table>
+  </mat-card-content>
+</mat-card>

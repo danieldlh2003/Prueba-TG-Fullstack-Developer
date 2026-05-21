@@ -1,0 +1,65 @@
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.kpis p {
+  font-size: 2rem;
+  margin: 0.5rem 0 0;
+}
+
+.progress-card {
+  margin-bottom: 1.5rem;
+}
+
+.order-progress-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.order-progress-item {
+  padding: 0.5rem 0;
+}
+
+.order-progress-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.35rem;
+}
+
+.order-name {
+  font-weight: 600;
+  flex: 1;
+}
+
+.percent-label {
+  font-weight: 600;
+  color: #1565c0;
+  min-width: 3rem;
+  text-align: right;
+}
+
+.order-meta {
+  margin: 0.35rem 0 0;
+  font-size: 0.85rem;
+  color: #546e7a;
+}
+
+.empty-msg {
+  margin: 0;
+  color: #546e7a;
+}
+
+.full {
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .kpis {
+    grid-template-columns: 1fr;
+  }
+}

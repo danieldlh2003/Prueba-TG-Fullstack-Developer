@@ -1,0 +1,25 @@
+.grow-field {
+  flex: 2;
+  min-width: 280px;
+}
+
+.form-section {
+  position: relative;
+  z-index: 10;
+  overflow: visible;
+  margin-bottom: 2.5rem;
+}
+
+.history-section {
+  position: relative;
+  z-index: 1;
+  clear: both;
+}
+
+.info-card p {
+  margin: 0.35rem 0;
+}
+
+.full {
+  width: 100%;
+}

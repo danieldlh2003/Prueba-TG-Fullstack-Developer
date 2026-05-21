@@ -1,0 +1,33 @@
+# .NET
+**/bin/
+**/obj/
+**/.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Node / Angular
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# Herramientas locales
+database/tools/HashGen/bin/
+database/tools/HashGen/obj/
+
+# IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Secretos
+**/.env
+**/appsettings.*.local.json
+**/secrets.json
